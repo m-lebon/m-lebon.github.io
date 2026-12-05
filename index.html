@@ -139,16 +139,43 @@
       justify-content: center;
       padding: 2rem 4rem;
     }
-    .hero-image img {
+    /* Black mount: the photo's own black background runs into the card, so its
+       edges disappear and the horses emerge from the dark. */
+    .hero-photo {
       width: 100%;
-      /* Never scale past the file's native 480x360 - upscaling is what made it blurry */
-      max-width: 480px;
-      aspect-ratio: 4 / 3;
-      height: auto;
-      object-fit: cover;
-      object-position: center;
+      max-width: 525px;           /* 445px photo + 40px of mount each side */
+      /* Less mount on top because the photo already has black above the ears,
+         so the black reads even on all four sides */
+      padding: 10px 40px 48px;
+      background: #000;
+      border-radius: 3px;
+      box-shadow: 0 30px 60px -30px rgba(28,26,24,0.45);
       opacity: 0;
       animation: fadeIn 1s ease forwards 0.5s;
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      /* Shown at native size, never upscaled: the file is 480px wide, less the
+         35px strip cropped below */
+      max-width: 445px;
+      aspect-ratio: 445 / 360;
+      height: auto;
+      object-fit: cover;
+      /* Crop the empty black strip beside one horse so the group sits centred.
+         This is set in the unmirrored file: "left" keeps its left side and drops
+         the strip on its right, which is the left once the photo is mirrored. */
+      object-position: left center;
+      transform: scaleX(-1);
+      /* Feather all four edges of the photo into the black mount */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-composite: source-in;
+              mask-image:
+        linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+              mask-composite: intersect;
     }
 
     /* ── SECTIONS ── */
@@ -293,6 +320,10 @@
       color: var(--mid);
       line-height: 2;
     }
+    /* Each item stays on one line where it fits; the dot rides at the end of
+       the previous item so no line ever starts with one. */
+    .skill-list span { display: inline-block; }
+    .skill-list span:not(:last-child)::after { content: "\00a0·"; }
 
     /* ── BEYOND ── */
     .beyond-grid {
@@ -373,6 +404,7 @@
       #hero { grid-template-columns: 1fr; min-height: auto; }
       .hero-text { padding: 7rem 1.5rem 3rem; }
       .hero-image { padding: 0 1.5rem 3rem; }
+      .hero-photo { padding: 8px 27px 30px; }
       section { padding: 5rem 1.5rem; }
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
@@ -416,7 +448,9 @@
     </div>
   </div>
   <div class="hero-image">
-    <img src="melanie-horses.jpg" alt="Melanie Le Bon standing between two horses" />
+    <div class="hero-photo">
+      <img src="melanie-horses.jpg" alt="Melanie Le Bon standing between two horses" />
+    </div>
   </div>
 </section>
 
@@ -430,7 +464,7 @@
         <p>I started my career as a research scientist. I spent over a decade running clinical trials and microbiome studies across academia and industry, including at the <strong>WALTHAM Institute for Mars Petcare</strong>.</p>
         <p>But I kept being drawn to what happens when you actually <em>do something</em> with the science, when the insights leave the lab and create impact in the real world.</p>
         <p>That pull took me into the world of data science and AI. I spent time at <strong>Multiverse</strong> training data scientists inside some of the UK's largest organisations. Now I'm <strong>Lead Data Scientist at Vet Vision AI</strong>, a University of Nottingham spinout, where I joined as one of the first data scientists, building the data foundation from scratch.</p>
-        <p>I'm proud to have developed models that run in real stables, in real time, watching hundreds of horses 24/7 across the country. I also own two horses, which gives me a very personal reason to get this right.</p>
+        <p>I'm proud to have developed and deployed models that watch hundreds of horses 24/7 across multiple yards. I also own two horses, which gives me a very personal motivation to get this right.</p>
         <div style="margin-top:1.5rem;">
           <a href="https://orcid.org/0000-0002-7958-1754" target="_blank" class="btn btn-outline" style="font-size:0.72rem;">View Publications via ORCID →</a>
         </div>
@@ -476,16 +510,16 @@
         <div>
           <div class="timeline-role">Lead Data Scientist</div>
           <div class="timeline-desc">
-            Joined the company as one of the first scientists when the company was 18 months old. Part of the core team that took EquiConnect from ideation to commercial launch. Production computer vision systems run live, 24/7, in real stables, monitoring equine health in real time. Operating in a lean, fast-paced Agile team.
+            Joined as one of the first data scientists when the company was 18 months old. Part of the core team that took EquiConnect from ideation to commercial launch. Production computer vision systems run live, 24/7, in real stables, monitoring equine behaviour and health in real time. Operating in a lean, fast-paced Agile team.
           </div>
           <div class="timeline-tags">
             <span class="tag">Computer Vision</span>
             <span class="tag">Python</span>
             <span class="tag">Azure</span>
             <span class="tag">YOLO</span>
-            <span class="tag">Time Series</span>
+            <span class="tag">Real-time Signal Processing</span>
             <span class="tag">MLOps</span>
-            <span class="tag">Data Governance</span>
+            <span class="tag">Startup</span>
           </div>
         </div>
       </div>
@@ -558,40 +592,40 @@
 <!-- SKILLS -->
 <section id="skills">
   <div class="container">
-    <p class="section-label">Technical Skills</p>
-    <h2 class="section-title">Tools I work<br><em style="font-family:var(--serif);font-style:italic;">with daily.</em></h2>
+    <p class="section-label">Skills</p>
+    <h2 class="section-title">What I <em style="font-family:var(--serif);font-style:italic;">bring.</em></h2>
     <div class="skills-grid">
       <div class="skill-card">
-        <div class="skill-card-title">Languages</div>
-        <div class="skill-list">Python · R · SQL · Bash</div>
+        <div class="skill-card-title">Languages &amp; Tools</div>
+        <div class="skill-list"><span>Python</span> <span>R</span> <span>SQL</span> <span>Bash</span> <span>Git</span></div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">ML & Computer Vision</div>
-        <div class="skill-list">PyTorch · Scikit-learn · YOLO · OpenCV · TensorFlow</div>
+        <div class="skill-card-title">ML &amp; Computer Vision</div>
+        <div class="skill-list"><span>PyTorch</span> <span>Scikit-learn</span> <span>YOLO</span> <span>OpenCV</span> <span>TensorFlow</span></div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Data & Analysis</div>
-        <div class="skill-list">Pandas · NumPy · Time Series · Signal Processing</div>
+        <div class="skill-card-title">Data &amp; Statistics</div>
+        <div class="skill-list"><span>Experimental Design</span> <span>Statistical Modelling</span> <span>Signal Processing</span></div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Cloud & Infrastructure</div>
-        <div class="skill-list">Azure · Git · GitHub · MLOps · Databricks</div>
+        <div class="skill-card-title">Cloud &amp; DevOps</div>
+        <div class="skill-list"><span>Azure</span> <span>Databricks</span> <span>MLOps</span> <span>CI/CD</span> <span>GitHub</span></div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Apps & APIs</div>
-        <div class="skill-list">Flask · Dash · Django</div>
+        <div class="skill-card-title">Apps &amp; Visualisation</div>
+        <div class="skill-list"><span>Django</span> <span>Dash</span> <span>Flask</span> <span>Plotly</span> <span>Shiny</span></div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Visualisation</div>
-        <div class="skill-list">Plotly · Matplotlib · Seaborn · ggplot2</div>
+        <div class="skill-card-title">Product &amp; Delivery</div>
+        <div class="skill-list"><span>Roadmapping</span> <span>Ideation to Launch</span> <span>Agile Delivery</span> <span>QA</span></div>
       </div>
       <div class="skill-card">
-        <div class="skill-card-title">Scrum</div>
-        <div class="skill-list">Agile · DevOps · Sprint Planning</div>
+        <div class="skill-card-title">Leadership</div>
+        <div class="skill-list"><span>Technical Lead</span> <span>Data Governance</span> <span>Coaching &amp; Mentoring</span></div>
       </div>
       <div class="skill-card">
         <div class="skill-card-title">Communication</div>
-        <div class="skill-list">Public Speaking · Webinars · Teaching · Hackathons</div>
+        <div class="skill-list"><span>Public Speaking</span> <span>Scientific Publication</span> <span>Teaching</span> <span>Conference</span></div>
       </div>
     </div>
   </div>
