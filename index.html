@@ -147,6 +147,11 @@
       height: auto;
       object-fit: cover;
       object-position: center;
+      /* Mirror the photo. A mask is drawn in the image's own (unmirrored) space,
+         so "to left" here fades the edge that ends up on the LEFT on screen. */
+      transform: scaleX(-1);
+      -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 15%);
+              mask-image: linear-gradient(to left, transparent 0%, #000 15%);
       opacity: 0;
       animation: fadeIn 1s ease forwards 0.5s;
     }
@@ -373,6 +378,10 @@
       #hero { grid-template-columns: 1fr; min-height: auto; }
       .hero-text { padding: 7rem 1.5rem 3rem; }
       .hero-image { padding: 0 1.5rem 3rem; }
+      .hero-image img {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
+                mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
+      }
       section { padding: 5rem 1.5rem; }
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
@@ -430,7 +439,7 @@
         <p>I started my career as a research scientist. I spent over a decade running clinical trials and microbiome studies across academia and industry, including at the <strong>WALTHAM Institute for Mars Petcare</strong>.</p>
         <p>But I kept being drawn to what happens when you actually <em>do something</em> with the science, when the insights leave the lab and create impact in the real world.</p>
         <p>That pull took me into the world of data science and AI. I spent time at <strong>Multiverse</strong> training data scientists inside some of the UK's largest organisations. Now I'm <strong>Lead Data Scientist at Vet Vision AI</strong>, a University of Nottingham spinout, where I joined as one of the first data scientists, building the data foundation from scratch.</p>
-        <p>I'm proud to have developed models that run in real stables, in real time, watching hundreds of horses 24/7 across the country. I also own two horses, which gives me a very personal reason to get this right.</p>
+        <p>I'm proud to have developed and deployed models that watch hundreds of horses 24/7 across multiple yards. I also own two horses, which gives me a very personal motivation to get this right.</p>
         <div style="margin-top:1.5rem;">
           <a href="https://orcid.org/0000-0002-7958-1754" target="_blank" class="btn btn-outline" style="font-size:0.72rem;">View Publications via ORCID →</a>
         </div>
@@ -583,7 +592,7 @@
       </div>
       <div class="skill-card">
         <div class="skill-card-title">Visualisation</div>
-        <div class="skill-list">Plotly · Matplotlib · Seaborn · ggplot2</div>
+        <div class="skill-list">Plotly · Matplotlib · Seaborn · Shiny</div>
       </div>
       <div class="skill-card">
         <div class="skill-card-title">Scrum</div>
