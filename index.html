@@ -139,21 +139,43 @@
       justify-content: center;
       padding: 2rem 4rem;
     }
-    .hero-image img {
+    /* Black mount: the photo's own black background runs into the card, so its
+       edges disappear and the horses emerge from the dark. */
+    .hero-photo {
       width: 100%;
-      /* Never scale past the file's native 480x360 - upscaling is what made it blurry */
-      max-width: 480px;
-      aspect-ratio: 4 / 3;
-      height: auto;
-      object-fit: cover;
-      object-position: center;
-      /* Mirror the photo. A mask is drawn in the image's own (unmirrored) space,
-         so "to left" here fades the edge that ends up on the LEFT on screen. */
-      transform: scaleX(-1);
-      -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 15%);
-              mask-image: linear-gradient(to left, transparent 0%, #000 15%);
+      max-width: 525px;           /* 445px photo + 40px of mount each side */
+      /* Less mount on top because the photo already has black above the ears,
+         so the black reads even on all four sides */
+      padding: 10px 40px 48px;
+      background: #000;
+      border-radius: 3px;
+      box-shadow: 0 30px 60px -30px rgba(28,26,24,0.45);
       opacity: 0;
       animation: fadeIn 1s ease forwards 0.5s;
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      /* Shown at native size, never upscaled: the file is 480px wide, less the
+         35px strip cropped below */
+      max-width: 445px;
+      aspect-ratio: 445 / 360;
+      height: auto;
+      object-fit: cover;
+      /* Crop the empty black strip beside one horse so the group sits centred.
+         This is set in the unmirrored file: "left" keeps its left side and drops
+         the strip on its right, which is the left once the photo is mirrored. */
+      object-position: left center;
+      transform: scaleX(-1);
+      /* Feather all four edges of the photo into the black mount */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+      -webkit-mask-composite: source-in;
+              mask-image:
+        linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+        linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+              mask-composite: intersect;
     }
 
     /* ── SECTIONS ── */
@@ -382,10 +404,7 @@
       #hero { grid-template-columns: 1fr; min-height: auto; }
       .hero-text { padding: 7rem 1.5rem 3rem; }
       .hero-image { padding: 0 1.5rem 3rem; }
-      .hero-image img {
-        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
-                mask-image: linear-gradient(to bottom, transparent 0%, #000 20%);
-      }
+      .hero-photo { padding: 8px 27px 30px; }
       section { padding: 5rem 1.5rem; }
       .about-grid { grid-template-columns: 1fr; gap: 3rem; }
       .timeline-item { grid-template-columns: 1fr; gap: 0.5rem; }
@@ -429,7 +448,9 @@
     </div>
   </div>
   <div class="hero-image">
-    <img src="melanie-horses.jpg" alt="Melanie Le Bon standing between two horses" />
+    <div class="hero-photo">
+      <img src="melanie-horses.jpg" alt="Melanie Le Bon standing between two horses" />
+    </div>
   </div>
 </section>
 
